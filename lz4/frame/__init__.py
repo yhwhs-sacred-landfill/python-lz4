@@ -27,7 +27,10 @@ __doc__ = _doc
 try:
     import _compression   # Python 3.6 and later
 except ImportError:
-    from . import _compression
+    if sys.version_info >= (3, 14):
+        import compression._common._streams as _compression
+    else:
+        from . import _compression
 
 
 BLOCKSIZE_DEFAULT = _BLOCKSIZE_DEFAULT
